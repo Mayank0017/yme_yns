@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "4.0"
+metadata:
+  name: com.ui5.training.ui5first
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          destination: sap_gateway_so
+          url: http://10.167.10.179:8027
+        app:
+          name: ZUI5FIRST
+          description: first deploy
+          package: $TMP
+          transport: ''
+        exclude:
+          - /test/

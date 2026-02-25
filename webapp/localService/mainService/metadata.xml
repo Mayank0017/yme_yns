@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="Z103_SO_SRV_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="SalesOrderHeader" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SalesOrderId"/>
+                </Key>
+                <Property Name="Mandt" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Client" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SalesOrderId" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Character Field with Length 10" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CustomerName" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="c" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="GrossAmount" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="INT4" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Currency" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="R/2 table" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Status" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Single-Character Flag" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="headertoattachments" Relationship="Z103_SO_SRV_SRV.headertoattachments" FromRole="FromRole_headertoattachments" ToRole="ToRole_headertoattachments"/>
+                <NavigationProperty Name="headertoitems" Relationship="Z103_SO_SRV_SRV.headertoitems" FromRole="FromRole_headertoitems" ToRole="ToRole_headertoitems"/>
+            </EntityType>
+            <EntityType Name="SalesOrderItem" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SalesOrderId"/>
+                    <PropertyRef Name="ItemNumber"/>
+                </Key>
+                <Property Name="Mandt" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Client" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SalesOrderId" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Character Field with Length 10" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ItemNumber" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Counter" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ProductId" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Char20" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Quantity" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="INT4" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Amount" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="INT4" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="itemtoschedulelines" Relationship="Z103_SO_SRV_SRV.itemtoschedulelines" FromRole="FromRole_itemtoschedulelines" ToRole="ToRole_itemtoschedulelines"/>
+            </EntityType>
+            <EntityType Name="ItemScheduleLine" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SalesOrderId"/>
+                    <PropertyRef Name="ItemNumber"/>
+                    <PropertyRef Name="ScheduleNum"/>
+                </Key>
+                <Property Name="Mandt" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Client" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SalesOrderId" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Character Field with Length 10" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ItemNumber" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Counter" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ScheduleNum" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Counter" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DeliveryDate" Type="Edm.DateTime" Nullable="false" Precision="7" sap:unicode="false" sap:label="Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ScheduleQty" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="INT4" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="OrderAttachment" m:HasStream="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SalesOrderId"/>
+                    <PropertyRef Name="AttachmentId"/>
+                </Key>
+                <Property Name="Mandt" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Client" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SalesOrderId" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Character Field with Length 10" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AttachmentId" Type="Edm.String" Nullable="false" MaxLength="16" sap:unicode="false" sap:label="Field of length 16" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Filename" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="c" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Mimetype" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="c" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Content" Type="Edm.String" Nullable="false" MaxLength="1024" sap:unicode="false" sap:label="Attachment ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="UserInfoSet" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="UserName"/>
+                </Key>
+                <Property Name="UserName" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="UserName" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <ComplexType Name="ApprovalResult">
+                <Property Name="Message" Type="Edm.String" sap:label="message"/>
+            </ComplexType>
+            <Association Name="headertoattachments" sap:content-version="1">
+                <End Type="Z103_SO_SRV_SRV.SalesOrderHeader" Multiplicity="1" Role="FromRole_headertoattachments"/>
+                <End Type="Z103_SO_SRV_SRV.OrderAttachment" Multiplicity="*" Role="ToRole_headertoattachments"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_headertoattachments">
+                        <PropertyRef Name="SalesOrderId"/>
+                    </Principal>
+                    <Dependent Role="ToRole_headertoattachments">
+                        <PropertyRef Name="SalesOrderId"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="headertoitems" sap:content-version="1">
+                <End Type="Z103_SO_SRV_SRV.SalesOrderHeader" Multiplicity="1" Role="FromRole_headertoitems"/>
+                <End Type="Z103_SO_SRV_SRV.SalesOrderItem" Multiplicity="*" Role="ToRole_headertoitems"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_headertoitems">
+                        <PropertyRef Name="SalesOrderId"/>
+                    </Principal>
+                    <Dependent Role="ToRole_headertoitems">
+                        <PropertyRef Name="SalesOrderId"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="itemtoschedulelines" sap:content-version="1">
+                <End Type="Z103_SO_SRV_SRV.SalesOrderItem" Multiplicity="1" Role="FromRole_itemtoschedulelines"/>
+                <End Type="Z103_SO_SRV_SRV.ItemScheduleLine" Multiplicity="*" Role="ToRole_itemtoschedulelines"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_itemtoschedulelines">
+                        <PropertyRef Name="ItemNumber"/>
+                        <PropertyRef Name="SalesOrderId"/>
+                    </Principal>
+                    <Dependent Role="ToRole_itemtoschedulelines">
+                        <PropertyRef Name="ItemNumber"/>
+                        <PropertyRef Name="SalesOrderId"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <EntityContainer Name="Z103_SO_SRV_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="SalesOrderHeaderSet" EntityType="Z103_SO_SRV_SRV.SalesOrderHeader" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="SalesOrderItemSet" EntityType="Z103_SO_SRV_SRV.SalesOrderItem" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="ItemScheduleLineSet" EntityType="Z103_SO_SRV_SRV.ItemScheduleLine" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="OrderAttachmentSet" EntityType="Z103_SO_SRV_SRV.OrderAttachment" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="UserInfoSetSet" EntityType="Z103_SO_SRV_SRV.UserInfoSet" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <AssociationSet Name="headertoattachmentsSet" Association="Z103_SO_SRV_SRV.headertoattachments" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SalesOrderHeaderSet" Role="FromRole_headertoattachments"/>
+                    <End EntitySet="OrderAttachmentSet" Role="ToRole_headertoattachments"/>
+                </AssociationSet>
+                <AssociationSet Name="headertoitemsSet" Association="Z103_SO_SRV_SRV.headertoitems" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SalesOrderHeaderSet" Role="FromRole_headertoitems"/>
+                    <End EntitySet="SalesOrderItemSet" Role="ToRole_headertoitems"/>
+                </AssociationSet>
+                <AssociationSet Name="itemtoschedulelinesSet" Association="Z103_SO_SRV_SRV.itemtoschedulelines" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SalesOrderItemSet" Role="FromRole_itemtoschedulelines"/>
+                    <End EntitySet="ItemScheduleLineSet" Role="ToRole_itemtoschedulelines"/>
+                </AssociationSet>
+                <FunctionImport Name="ApproveOrder" ReturnType="Z103_SO_SRV_SRV.ApprovalResult" m:HttpMethod="POST" sap:label="message label" sap:action-for="Z103_SO_SRV_SRV.SalesOrderHeader">
+                    <Parameter Name="SalesOrderId" Type="Edm.String" Mode="In" sap:label="message"/>
+                </FunctionImport>
+            </EntityContainer>
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <atom:link rel="self" href="http://10.167.10.179:8027/sap/opu/odata/sap/Z103_SO_SRV_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="http://10.167.10.179:8027/sap/opu/odata/sap/Z103_SO_SRV_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

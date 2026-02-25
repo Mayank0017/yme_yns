@@ -1,0 +1,181 @@
+<mvc:View
+    controllerName="com.ui5.training.ui5first.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:layout="sap.ui.layout">
+
+    <f:DynamicPage 
+        id="dynamicPage" 
+        headerExpanded="true" 
+        toggleHeaderOnTitleClick="true"
+        showFooter = "true"
+        >
+        
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="Sales Management" level="H1" />
+                </f:heading>
+
+                
+
+                <f:expandedContent>
+                    <Label text="Manage and monitor your customer orders and shipments" />
+                </f:expandedContent>
+
+                <f:snappedHeading>
+                    <HBox alignItems="Center">
+                        <Title text="Sales Orders" level="H2" />
+                    </HBox>
+                </f:snappedHeading>
+
+                <f:actions>
+                    <Button    
+                        text="Upload"
+                        type="Transparent"
+                        icon="sap-icon://upload"
+                        press="onOpenUploadDialog"
+                        />
+                    <Button
+                        text="Create"
+                        type="Emphasized"
+                        icon="sap-icon://add"
+                        press="onOpenCreateDialog"
+                        />
+
+                    <Button
+                        id="idDeleteButton"
+                        text="Delete"
+                        type="Transparent"
+                        icon="sap-icon://delete"
+                        press="onDeleteOrder"
+                        enabled="false" />
+
+                    <Button
+                        id="idLogoutButton"
+                        text="Logout"
+                        type="Reject"
+                        icon="sap-icon://log"
+                        press="onLogout"
+                         />
+
+                    
+                </f:actions>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <f:header>
+            <f:DynamicPageHeader pinnable="true">
+            
+
+                <layout:HorizontalLayout allowWrapping="true">
+                    
+                    <VBox width="25rem" class="sapUiMediumMarginEnd">
+                        <Label text="Search" labelFor="searchField" />
+                        <HBox>
+                            <SearchField
+                            id="searchField"
+                            placeholder="Customer or Order ID..."
+                            liveChange="onSearch"
+                            width="100%" />
+                        <Button 
+                            icon="sap-icon://value-help" 
+                            type="Transparent" 
+                            press="onCustomerValueHelp" />
+                        </HBox>
+                        
+                    </VBox>
+
+                    <HBox class="sapUiMediumMarginTop">
+                        <VBox class="sapUiLargeMarginEnd">
+                            <Label text="Total Orders" />
+                            <ObjectStatus text="{stats>/totalCount}" state="Information" class=" sapMObjectStatusLarge" />
+                        </VBox>
+                        <VBox class="sapUiLargeMarginEnd">
+                            <Label text="Pending" />
+                            <ObjectStatus text="{stats>/pendingCount}" state="Warning" icon="sap-icon://message-warning" />
+                        </VBox>
+                        <VBox>
+                            <Label text="Approved" />
+                            <ObjectStatus text="{stats>/approvedCount}" state="Success" icon="sap-icon://sys-enter-2" />
+                        </VBox>
+                    </HBox>
+
+                </layout:HorizontalLayout>
+            </f:DynamicPageHeader>
+        </f:header>
+
+        <f:content>
+            <VBox>
+                <IconTabBar
+                    id="idMainIconTabBar"
+                    select=".onFilterSelect"
+                    headerMode="Inline"
+                    class="sapUiResponsiveContentPadding"
+                    expandable="false">
+                    <items>
+                        <IconTabFilter
+                            text="All"
+                            key="All" />
+                        <IconTabSeparator />
+                        <IconTabFilter
+                            icon="sap-icon://employee"
+                            iconColor="Default"
+                            text="My Orders"
+                            key="My" />
+                        <IconTabFilter
+                            icon="sap-icon://accept"
+                            iconColor="Positive"
+                            text="Approved"
+                            key="A" />
+                        <IconTabFilter
+                            icon="sap-icon://pending"
+                            iconColor="Critical"
+                            text="New"
+                            key="N" />
+                    </items>
+                </IconTabBar>
+
+                <List
+                    id="idSalesList"
+                    items="{
+                        path: '/SalesOrderHeaderSet'
+                        
+                    }"
+                    growing="true"
+                    growingScrollToLoad="true"
+                    mode="SingleSelectLeft"
+                    selectionChange="onSelectionChange"
+                    itemPress="onItemSelected">
+                    <items>
+                        <ObjectListItem
+                            type="Navigation"
+                            title="Order #{SalesOrderId}"
+                            number="{GrossAmount}"
+                            numberUnit="{Currency}">
+                            <attributes>
+                                <ObjectAttribute text="{CustomerName}" />
+                                <ObjectAttribute text="{UserName}" />
+                                <ObjectAttribute text="{Email}" />
+                            </attributes>
+                            <firstStatus>
+                                <ObjectStatus
+                                    text="{= ${Status} === 'A' ? 'Approved' : 'New' }"
+                                    state="{= ${Status} === 'A' ? 'Success' : 'Warning' }"
+                                    icon="{= ${Status} === 'A' ? 'sap-icon://accept' : 'sap-icon://pending' }"/>
+                            </firstStatus>
+                        </ObjectListItem>
+                    </items>
+                </List>
+            </VBox>
+        </f:content>
+
+        
+
+
+        
+
+
+    </f:DynamicPage>
+</mvc:View>

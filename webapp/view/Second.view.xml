@@ -1,0 +1,149 @@
+<mvc:View xmlns:chart="sap.fe.macros.chart"
+    controllerName="com.ui5.training.ui5first.controller.Second"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:plugins="sap.m.plugins"
+    xmlns:upload="sap.m.upload"
+    xmlns:mdcat="sap.ui.mdc.actiontoolbar"
+    xmlns:u="sap.ui.unified">
+
+    <Page
+        title="Sales Order"
+        showNavButton="true"
+        navButtonPress="onBack">
+
+        <ObjectHeader
+            title="Order #{SalesOrderId}"
+            number="{GrossAmount}"
+            numberUnit="{Currency}">
+
+            <attributes>
+                <ObjectAttribute title="Customer" text="{CustomerName}" />
+            </attributes>
+
+            <statuses>
+                <ObjectStatus
+                    text="{= ${Status} === 'A' ? 'Approved' : 'New' }"
+                    state="{= ${Status} === 'A' ? 'Success' : 'Warning' }" />
+            </statuses>
+        </ObjectHeader>
+
+        <content>
+            <IconTabBar id="idIconTabBar" class="sapUiResponsiveContentPadding">
+                <items>
+                    <IconTabFilter text="Overview" icon="sap-icon://hint">
+                        <f:SimpleForm editable="false" layout="ResponsiveGridLayout">
+                            <f:content>
+                                <Label text="Order ID" />
+                                <Text  text="{SalesOrderId}" />
+                                <Label text="Customer Name" />
+                                <Text text="{CustomerName}" />
+                                <Label text="Status" />
+                                <Text text="{= ${Status} === 'A' ? 'Approved' : 'New' }" />
+                                <Label text="User Name" />
+                                <Text text="{UserName}" />
+                                <Label text="Email Id" />
+                                <Text text="{Email}" />
+                            </f:content>
+                        </f:SimpleForm>
+                    </IconTabFilter>
+
+                    <IconTabFilter text="Items" icon="sap-icon://product">
+                        <content>
+                            <Toolbar>
+                                <Title text="Order Items" />
+                                <ToolbarSpacer />
+                                <Button text="Add Item" icon="sap-icon://add" press="onAddItem"  />
+                                <Button text="Edit" icon="sap-icon://edit" press="onEdit"/>
+                            </Toolbar>
+                            
+                            <VBox id="idItemContainer">
+                                <List id="idItemList" items="{/SalesOrderItemSet}" mode="SingleSelectMaster">
+                                    <items>
+                                        <ObjectListItem
+                                            title="Item {ItemNumber}"
+                                            number="{Quantity}"
+                                            numberUnit="Qty">
+                                            <attributes>
+                                                <ObjectAttribute text="Product: {ProductId}" />
+                                                <ObjectAttribute text="Amount: {Amount}" />
+                                            </attributes>
+                                        </ObjectListItem>
+                                    </items>
+                                </List>
+                                
+
+                            </VBox>
+                            
+                        </content>
+                    </IconTabFilter>
+
+                    <IconTabFilter id="tabAttachments" text="Attachments" icon="sap-icon://attachment">
+                        <Table id="attachmentsTable" items="{headertoattachments}" mode="Delete" delete="onDeleteAttachment" sticky="ColumnHeaders,HeaderToolbar">
+        
+                            <dependents>
+                                <plugins:UploadSetwithTable
+                                    id="uploadPlugin"
+                                    multiple="false"
+                                    uploadEnabled="true"
+                                    uploadButtonInvisible="false"
+                                    beforeUploadStarts="onBeforeUploadStarts"
+                                    actions="uploadButton"
+                                    uploadCompleted="onUploadCompleted" />
+                            </dependents>
+
+                            <headerToolbar>
+                                <OverflowToolbar>
+                                    <Title text="Documents" />
+                                    <ToolbarSpacer />
+                                    <upload:ActionsPlaceholder id="uploadButton" placeholderFor="UploadButtonPlaceholder" />
+                                    <!-- <u:FileUploader 
+                                        id="manualUploadButton"
+                                        buttonText="Upload File"
+                                        icon="sap-icon://upload"
+                                        useMultipart="false"
+                                        change="onManualButtonUpload"
+                                        uploadComplete="onUploadCompleted" /> -->
+                                </OverflowToolbar>
+                            </headerToolbar>
+
+                            <columns>
+                                <Column><Text text="File Name" /></Column>
+                                <Column><Text text="Format" /></Column>
+                            </columns>
+
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <Link text="{FileName}" 
+                                            href="/sap/opu/odata/sap/Z103_SO2_SRV/AttachmentSet(SalesOrderId={SalesOrderId},DocId={DocId})/$value" 
+                                            target="_blank" />
+                                        <Text text="{MimeType}" />
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </IconTabFilter>
+                </items>
+            </IconTabBar>
+        </content>
+
+        <footer>
+            <Bar>
+                <contentRight>
+                    <Button
+                        text="Approve"
+                        type="Accept"
+                        press="onApprove"
+                        visible="{= ${authModel>/UserName} === 'YDD237' }"
+                        tooltip="{= ${authModel>/UserName} === 'YDD237' ? 'Approve the Sales Order' : 'Only admin can approve the sales order' }"
+                        />
+                    <Button text="Delete item" press="onDeleteItem" type="Reject" icon="sap-icon://delete" />
+                </contentRight>
+                
+            </Bar>
+        </footer>
+    </Page>
+</mvc:View>

@@ -1,0 +1,33 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form">
+    <Dialog id="idEditItemDialog" title="Edit Item">
+        <content>
+            <f:SimpleForm editable="true" layout="ResponsiveGridLayout">
+                <f:content>
+                    <Label text="Sales Order ID" required="true" />
+                    <Input id="idEditFragSalesId"  editable="false" />
+
+                    <Label text="Item Number" required="true" />
+                    <Input id="idEditFragItemNo" editable="false" type="Number" />
+
+                    <Label text="Product ID" />
+                    <Input id="idEditFragProdId" placeholder="Select Product Name" showValueHelp="true" valueHelpOnly="true" valueHelpRequest="onProductVH"/>
+
+                    <Label text="Quantity" />
+                    <Input id="idEditFragQty" type="Number" liveChange="onValidatePositiveNumber" valueStateText="Quantity must be greater than 0" />
+
+                    <Label text="Amount" />
+                    <Input id="idEditFragAmount" type="Number" liveChange="onValidatePositiveNumber" valueStateText="Amount must be greater than 0" placeholder="0.00"  />
+                </f:content>
+            </f:SimpleForm>
+        </content>
+        <beginButton>
+            <Button text="Save" type="Emphasized" press="onSaveEditItem" />
+        </beginButton>
+        <endButton>
+            <Button text="Cancel" press="onCloseEditDialog" />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

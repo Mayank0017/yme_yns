@@ -1,0 +1,63 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+    <Dialog title="Create Sales Order" stretch="true">
+        <content>
+            <f:SimpleForm title="Header Information" editable="true" layout="ResponsiveGridLayout">
+                <f:content>
+                    <!-- <Label text="Order ID" required="true" />
+                    <Input value="{createModel>/newOrder/SalesOrderId}" width="30%" required="true" /> -->
+                    
+                    <Label text="Customer Name" />
+                    <Input value="{createModel>/newOrder/CustomerName}"  width="30%" />
+
+                    <Label text="Gross Amount"/>
+                    <Input id="idHeaderGrossAmount" value="{createModel>/newOrder/GrossAmount}" type="Number" liveChange="onValidatePositiveNumber" valueStateText="Must be greater than 0" width="30%" />
+                    
+                    <Label text="Currency" />
+                    <Input value="{createModel>/newOrder/Currency}" width="30%" />
+                    
+                    <Label text="Email" />
+                    <Input value="{createModel>/newOrder/Email}" width="30%"  />
+                </f:content>
+            </f:SimpleForm>
+
+            <Table id="idNewItemsTable" items="{createModel>/newOrder/headertoitems}">
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <Title text="Item Information" />
+                        <ToolbarSpacer />
+                        <Button icon="sap-icon://add" text="Add Row" press="onAddNewRow" />
+                    </OverflowToolbar>
+                </headerToolbar>
+                <columns>
+                    <!-- <Column width="100px"><Text text="Item No"  /></Column> -->
+                    <Column><Text text="Product ID" /></Column>
+                    <Column><Text text="Quantity" /></Column>
+                    <Column><Text text="Amount" /></Column>
+                    <Column width="3rem" hAlign="Center"><Text text="" /></Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <!-- <Input value="{createModel>ItemNumber}" required="true" width="50%"/> -->
+                            <Input value="{createModel>ProductId}" width="50%"  showValueHelp="true" valueHelpOnly="true" valueHelpRequest="onProductValueHelp"/>
+                            <Input value="{createModel>Quantity}" type="Number" liveChange="onValidatePositiveNumber" valueStateText="Quantity must be greater than 0"   width="50%"/>
+                            <Input value="{createModel>Amount}" type="Number" liveChange="onValidatePositiveNumber" valueStateText="Amount must be greater than 0"  width="50%" />
+
+                            <Button 
+                                icon="sap-icon://delete" 
+                                type="Transparent" 
+                                press="onDeleteItem" 
+                                tooltip="Delete Row" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+        <beginButton>
+            <Button text="Save" type="Emphasized" press="onConfirmDeepCreate" />
+        </beginButton>
+        <endButton>
+            <Button text="Close" press="onCloseCreateDialog" />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>
