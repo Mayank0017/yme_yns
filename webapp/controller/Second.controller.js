@@ -471,9 +471,31 @@ sap.ui.define([
                 oInput.setValueState("Error"); 
                 // oInput.setValueStateText("Gross amount cannot be empty");
             }
+        },
+
+        /*****************************************************Attachment**************************************************************************** */
+
+        onDeleteAttachment: function(oEvent) {
+            var currentUser = this.getView().getModel("authModel").getProperty("/UserName");
+            var creator = this.getView().getBindingContext().getProperty("UserName");
+
+            if (currentUser !== creator) {
+                MessageBox.error("Unauthorized ! The order was created by " + creator + ".");
+                return;
+            }
+            
+            var oModel = this.getView().getModel();
+            var oListItem = oEvent.getParameter("listItem");
+            var sPath = oListItem.getBindingContext().getPath();
+
+            oModel.remove(sPath, {
+                success: function () {
+                    sap.m.MessageToast.show("File deleted successfully.");
+                },
+                error: function (oError) {
+                    sap.m.MessageToast.show("Error deleting file. Please try again.");
+                }
+            });
         }
-
-
-
     });
 });
